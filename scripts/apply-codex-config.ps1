@@ -22,7 +22,7 @@ if ($zoteroMatch.Success) {
 
 # Parse server names present in the example that are missing from config.
 $missing = @()
-foreach ($m in [regex]::Matches($example, '\[mcp_servers\.([^\]]+)\]')) {
+foreach ($m in [regex]::Matches($example, '\[mcp_servers\.([^.\]]+)\]')) {
   $name = $m.Groups[1].Value
   if ($cfg -notmatch [regex]::Escape("[mcp_servers.$name]")) { $missing += $name }
 }
@@ -33,7 +33,7 @@ if ($missing.Count -eq 0) {
 
 $add = @()
 foreach ($name in $missing) {
-  $block = [regex]::Match($example, "(?s)\[mcp_servers\.$([regex]::Escape($name))\]((?:(?!\[mcp_servers\.)[\s\S])*)").Value
+  $block = [regex]::Match($example, "(?s)\[mcp_servers\.$([regex]::Escape($name))\]((?:(?!\[mcp_servers\.[^.\]]+\])[\s\S])*)").Value
   if ($block) { $add += $block.Trim() }
 }
 if (-not $add.Count) { Write-Host "Nothing to append."; return }
