@@ -1,0 +1,7 @@
+interface:
+  display_name: "Math Foundations Ladder"
+  short_description: "Decompose advanced math concepts to foundations"
+  brand_color: "#4A7BD0"
+  default_prompt: "Use $math-foundations-ladder to decompose this concept down to its foundational prerequisites with exercises."
+policy:
+  allow_implicit_invocation: true

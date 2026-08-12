@@ -1,0 +1,30 @@
+{
+  "name": "mathladder",
+  "version": "0.1.0",
+  "description": "MathLadder: a research-grade app that mines research conversations, decomposes advanced pure-math concepts down to foundational disciplines with full reasoning chains, generates textbook-level exercises and counterexamples, and fetches high-quality materials in any format. Works for any frontier mathematics direction.",
+  "type": "module",
+  "main": "src/cli.js",
+  "bin": {
+    "mathladder": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "demo": "node src/cli.js demo",
+    "serve": "node src/cli.js serve",
+    "test": "node src/cli.js selfcheck"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mathematics",
+    "research",
+    "learning",
+    "knowledge-graph",
+    "arxiv",
+    "llm",
+    "concept-decomposition",
+    "pure-math"
+  ],
+  "license": "MIT"
+}

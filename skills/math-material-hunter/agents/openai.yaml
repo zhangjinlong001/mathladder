@@ -1,0 +1,7 @@
+interface:
+  display_name: "Math Material Hunter"
+  short_description: "Find top math texts, notes & papers"
+  brand_color: "#7FD0A0"
+  default_prompt: "Use $math-material-hunter to find the best open materials for this topic and convert them to readable formats."
+policy:
+  allow_implicit_invocation: true

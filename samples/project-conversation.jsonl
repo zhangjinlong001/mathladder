@@ -1,0 +1,4 @@
+{"role":"user","content":"浏览项目背景。","timestamp":"2026-08-12T10:00:00Z"}
+{"role":"assistant","content":"项目核心：用 K-theory Soergel bimodule 实现 symplectic blob algebra SB_n，得到三族新的组合不变量：新 LLT 多项式、新 Catalan 数、新 Kostka 多项式。五个支柱：K-theory Soergel 双模（Eberhardt 2022）、exotic nilpotent cone（Kato 2018）、Symplectic Blob Algebra（Daugherty-Ram 2025）、Derived Trace（Gorsky-Hogancamp-Wedrich 2020）、Elliptic Hall Algebra。","timestamp":"2026-08-12T10:00:05Z"}
+{"role":"user","content":"预期关键同构：SB_n(λ,μ) ≅ KA_w；HH_•(SB_n) ≅ Symplectic Catalan generating function；Tr(K-SBim_C) ≅ Symplectic elliptic Hall algebra。","timestamp":"2026-08-12T10:01:00Z"}
+{"role":"assistant","content":"这些同构分别需要：K-理论 Soergel 自同态代数、Hochschild 同调/导出迹、仿射 Hecke 范畴的迹。核心障碍：SB_n 不构成通常意义的塔（Al Harbat-González-Plaza Remark 2.8），recollement 塔构造需要绕过方案；type C̃ Soergel 演算待建立。","timestamp":"2026-08-12T10:01:30Z"}

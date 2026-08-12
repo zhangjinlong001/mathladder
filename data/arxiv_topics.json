@@ -1,0 +1,65 @@
+[
+  {
+    "id": "ktheory_soergel",
+    "label": "K-theory Soergel bimodules",
+    "query": "K-theory Soergel bimodules",
+    "categories": ["math.RT", "math.AG", "math.QA"],
+    "keywords": ["Soergel bimodule", "K-theory", "Hecke algebra", "Kazhdan-Lusztig"]
+  },
+  {
+    "id": "symplectic_blob",
+    "label": "Symplectic blob algebra",
+    "query": "symplectic blob algebra",
+    "categories": ["math.RT", "math.QA"],
+    "keywords": ["blob algebra", "two-boundary Temperley-Lieb", "type C", "diagram algebra"]
+  },
+  {
+    "id": "llt",
+    "label": "LLT polynomials",
+    "query": "LLT polynomials",
+    "categories": ["math.CO", "math.RT"],
+    "keywords": ["LLT polynomial", "Macdonald polynomial", "Schur positivity"]
+  },
+  {
+    "id": "kostka",
+    "label": "Kostka polynomials",
+    "query": "Kostka polynomials",
+    "categories": ["math.CO", "math.RT", "math.AG"],
+    "keywords": ["Kostka", "character sheaf", "symmetric space"]
+  },
+  {
+    "id": "qt_catalan",
+    "label": "q,t-Catalan numbers",
+    "query": "q,t-Catalan numbers",
+    "categories": ["math.CO", "math.AG"],
+    "keywords": ["q,t-Catalan", "diagonal harmonics", "Hilbert scheme"]
+  },
+  {
+    "id": "exotic_springer",
+    "label": "Exotic Springer correspondence",
+    "query": "exotic Springer correspondence symplectic",
+    "categories": ["math.RT", "math.AG"],
+    "keywords": ["exotic nilpotent cone", "Springer correspondence", "symplectic group", "character sheaf"]
+  },
+  {
+    "id": "elliptic_hall",
+    "label": "Elliptic Hall algebra",
+    "query": "elliptic Hall algebra",
+    "categories": ["math.QA", "math.RT", "math.CO"],
+    "keywords": ["elliptic Hall algebra", "shuffle algebra", "Macdonald polynomial"]
+  },
+  {
+    "id": "derived_trace",
+    "label": "Derived traces of Soergel categories",
+    "query": "derived trace Soergel category",
+    "categories": ["math.RT", "math.QA"],
+    "keywords": ["derived trace", "Hochschild homology", "Soergel", "skein"]
+  },
+  {
+    "id": "categorification",
+    "label": "Categorification",
+    "query": "categorification representation theory",
+    "categories": ["math.RT", "math.QA"],
+    "keywords": ["categorification", "2-representation", "Khovanov", "HOMFLY"]
+  }
+]

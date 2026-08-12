@@ -1,0 +1,7 @@
+interface:
+  display_name: "Research Log Miner"
+  short_description: "Extract math requirements from conversations"
+  brand_color: "#F2C94C"
+  default_prompt: "Use $research-log-miner to mine this research conversation for its mathematics prerequisites and open questions."
+policy:
+  allow_implicit_invocation: true

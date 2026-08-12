@@ -1,0 +1,67 @@
+# MathLadder — recommended Codex MCP servers
+# Merge the blocks you need into ~/.codex/config.toml (see scripts/apply-codex-config.ps1)
+# Format per official Codex docs (developers.openai.com/codex/mcp):
+#   stdio:  command + args + env
+#   http:   url + http_headers
+
+# --- Already installed on this machine ---
+[mcp_servers.llm_for_zotero]
+enabled = true
+url = "http://127.0.0.1:23119/llm-for-zotero/mcp"
+default_tools_approval_mode = "approve"
+
+[mcp_servers.llm_for_zotero.http_headers]
+Authorization = "Bearer <YOUR_ZOTERO_MCP_TOKEN>"
+
+# --- arXiv discovery (Python via uvx; needs a working Python 3.10+/uv) ---
+[mcp_servers.arxiv]
+enabled = false
+command = "uvx"
+args = ["arxiv-reader-mcp"]
+
+# --- Semantic Scholar (Node/npx, no key required) ---
+[mcp_servers.semantic_scholar]
+enabled = false
+command = "npx"
+args = ["-y", "semanticscholar-mcp-server"]
+
+# --- Obsidian vault read/write (Node/npx) ---
+[mcp_servers.obsidian]
+enabled = false
+command = "npx"
+args = ["-y", "obsidian-local-rest-mcp"]
+
+[mcp_servers.obsidian.env]
+OBSIDIAN_API_KEY = "<generate in Obsidian Local REST API plugin>"
+
+# --- Symbolic computation (mathjs/WASM, Node/npx) ---
+[mcp_servers.math]
+enabled = false
+command = "npx"
+args = ["-y", "@yasogan/math-mcp"]
+
+# --- Wolfram Alpha LLM API (needs WOLFRAM_APP_ID) ---
+[mcp_servers.wolframalpha]
+enabled = false
+command = "npx"
+args = ["-y", "wolfram-alpha-mcp-server"]
+
+[mcp_servers.wolframalpha.env]
+WOLFRAM_APP_ID = "<your-app-id>"
+
+# --- YouTube transcripts (Node/npx) ---
+[mcp_servers.youtube_transcript]
+enabled = false
+command = "npx"
+args = ["-y", "@sinco-lab/mcp-youtube-transcript"]
+
+# --- LaTeX compile (Python via uvx; optional) ---
+[mcp_servers.latex]
+enabled = false
+command = "uvx"
+args = ["latex-mcp-server"]
+
+# --- OpenAI developer docs (for Codex self-knowledge) ---
+[mcp_servers.openaiDeveloperDocs]
+enabled = false
+url = "https://developers.openai.com/mcp"

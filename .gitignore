@@ -1,0 +1,20 @@
+# Runtime / secrets
+config.json
+.env
+*.local
+
+# Generated output
+out/
+graphs/generated/
+.mathladder/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "logic",
+    "name": "Logic & Set Theory",
+    "aliases": ["logic", "set theory", "mathematical logic", "ZFC", "first-order logic"],
+    "level": "foundational",
+    "description": "Language and rules of mathematical reasoning: propositions, proofs, quantifiers, sets, cardinality, well-ordering, choice, induction and recursion.",
+    "requires": [],
+    "representative_concepts": ["proposition", "proof by induction", "set", "function", "relation", "cardinality", "axiom of choice"],
+    "canonical_texts": ["Halmos, Naive Set Theory", "Enderton, Elements of Set Theory", "Velleman, How to Prove It"]
+  },
+  {
+    "id": "calculus",
+    "name": "Calculus & Real Analysis",
+    "aliases": ["calculus", "real analysis", "analysis", "metric spaces", "topological vector space", "limits", "continuity"],
+    "level": "foundational",
+    "description": "Limits, continuity, differentiation, integration, sequences and series, metric and normed spaces, completeness; the analytic substrate of all geometry and topology.",
+    "requires": ["logic"],
+    "representative_concepts": ["limit", "continuity", "derivative", "Riemann integral", "uniform convergence", "complete metric space", "Hahn-Banach"],
+    "canonical_texts": ["Rudin, Principles of Mathematical Analysis", "Tao, Analysis I & II", "Abbott, Understanding Analysis"]
+  },
+  {
+    "id": "linear_algebra",
+    "name": "Linear Algebra",
+    "aliases": ["linear algebra", "vector space", "linear map", "matrix", "determinant", "eigenvalue"],
+    "level": "foundational",
+    "description": "Vector spaces over fields, linear maps, bases, matrices, determinants, eigenvalues, bilinear/sesquilinear forms; the common skeleton of every algebraic and geometric theory.",
+    "requires": ["logic"],
+    "representative_concepts": ["vector space", "linear transformation", "kernel and image", "dual space", "eigenvalue", "Jordan normal form", "bilinear form"],
+    "canonical_texts": ["Axler, Linear Algebra Done Right", "Hoffman & Kunze, Linear Algebra", "Halmos, Finite-Dimensional Vector Spaces"]
+  },
+  {
+    "id": "abstract_algebra",
+    "name": "Abstract Algebra",
+    "aliases": ["abstract algebra", "group theory", "ring theory", "field theory", "modules"],
+    "level": "foundational",
+    "description": "Groups, rings, fields, modules, polynomials, factorization; the algebraic language in which representation theory, commutative algebra, and algebraic geometry are written.",
+    "requires": ["logic", "linear_algebra"],
+    "representative_concepts": ["group", "ring", "field", "module", "ideal", "quotient", "exact sequence", "free module", "tensor product"],
+    "canonical_texts": ["Hungerford, Algebra", "Lang, Algebra", "Artin, Algebra"]
+  },
+  {
+    "id": "topology",
+    "name": "General Topology",
+    "aliases": ["topology", "point-set topology", "topological space", "compactness", "connectedness"],
+    "level": "foundational",
+    "description": "Topological spaces, continuity, compactness, connectedness, separation axioms, quotient spaces; the qualitative substrate of geometry and analysis.",
+    "requires": ["calculus", "logic"],
+    "representative_concepts": ["topological space", "open set", "homeomorphism", "compact", "connected", "Hausdorff", "quotient topology", "product topology"],
+    "canonical_texts": ["Munkres, Topology", "Kelley, General Topology", "Willard, General Topology"]
+  },
+  {
+    "id": "category_theory",
+    "name": "Category Theory",
+    "aliases": ["category theory", "functor", "natural transformation", "adjunction", "universal property"],
+    "level": "intermediate",
+    "description": "Categories, functors, natural transformations, universal properties, limits and colimits, adjunctions, equivalences; the organizational language of modern algebra, geometry, and topology.",
+    "requires": ["logic", "abstract_algebra"],
+    "representative_concepts": ["category", "functor", "natural transformation", "adjunction", "Yoneda lemma", "limit", "colimit", "monoidal category"],
+    "canonical_texts": ["Mac Lane, Categories for the Working Mathematician", "Riehl, Category Theory in Context", "Leinster, Basic Category Theory"]
+  },
+  {
+    "id": "homological_algebra",
+    "name": "Homological Algebra",
+    "aliases": ["homological algebra", "exact sequence", "derived functor", "Ext", "Tor", "abelian category"],
+    "level": "intermediate",
+    "description": "Chain complexes, exact sequences, projective/injective resolutions, derived functors Ext and Tor, spectral sequences, triangulated and derived categories; the calculus of algebraic invariants.",
+    "requires": ["abstract_algebra", "category_theory"],
+    "representative_concepts": ["chain complex", "homology", "exact sequence", "projective module", "injective module", "derived functor", "spectral sequence", "derived category", "triangulated category"],
+    "canonical_texts": ["Weibel, An Introduction to Homological Algebra", "Gelfand & Manin, Methods of Homological Algebra", "Mac Lane, Homology"]
+  },
+  {
+    "id": "algebraic_topology",
+    "name": "Algebraic Topology",
+    "aliases": ["algebraic topology", "fundamental group", "homology", "cohomology", "homotopy"],
+    "level": "intermediate",
+    "description": "Functorial invariants of spaces: fundamental group, covering spaces, singular homology/cohomology, CW complexes, homotopy theory, fiber bundles; converts topology into algebra.",
+    "requires": ["topology", "homological_algebra"],
+    "representative_concepts": ["homotopy", "fundamental group", "covering space", "CW complex", "singular homology", "cohomology", "fiber bundle", "long exact sequence", "Mayer-Vietoris"],
+    "canonical_texts": ["Hatcher, Algebraic Topology", "Bredon, Topology and Geometry", "tom Dieck, Algebraic Topology"]
+  },
+  {
+    "id": "differential_geometry",
+    "name": "Differential Geometry",
+    "aliases": ["differential geometry", "smooth manifold", "vector bundle", "connection", "de Rham cohomology"],
+    "level": "intermediate",
+    "description": "Smooth manifolds, tangent bundles, vector bundles, differential forms, connections and curvature, de Rham cohomology; the analytic-geometric side of Lie theory and topology.",
+    "requires": ["calculus", "topology", "linear_algebra"],
+    "representative_concepts": ["smooth manifold", "tangent space", "vector bundle", "differential form", "de Rham cohomology", "connection", "curvature"],
+    "canonical_texts": ["Lee, Introduction to Smooth Manifolds", "Bott & Tu, Differential Forms in Algebraic Topology", "Tu, An Introduction to Manifolds"]
+  },
+  {
+    "id": "low_dimensional_topology",
+    "name": "Low-Dimensional Topology",
+    "aliases": ["low-dimensional topology", "knot theory", "braid group", "3-manifold", "Temperley-Lieb", "Jones polynomial"],
+    "level": "advanced",
+    "description": "Knots, links, braids, mapping class groups, 3- and 4-manifolds; diagrammatic algebras (Temperley-Lieb, blob) and invariants (Jones, HOMFLY-PT) live here, feeding categorification.",
+    "requires": ["algebraic_topology", "differential_geometry"],
+    "representative_concepts": ["knot", "link", "braid group", "Temperley-Lieb algebra", "Jones polynomial", "HOMFLY-PT homology", "mapping class group", "Heegaard splitting"],
+    "canonical_texts": ["Lickorish, An Introduction to Knot Theory", "Rolfsen, Knots and Links", "Kassel & Turaev, Braid Groups"]
+  },
+  {
+    "id": "commutative_algebra",
+    "name": "Commutative Algebra",
+    "aliases": ["commutative algebra", "local ring", "ideal", "Noetherian", "module over ring", "flatness", "regular local ring"],
+    "level": "intermediate",
+    "description": "Rings and modules over them: prime ideals, localization, Noetherian rings, completions, dimension theory, flatness; the algebraic foundation of algebraic geometry and K-theory.",
+    "requires": ["abstract_algebra", "homological_algebra"],
+    "representative_concepts": ["prime ideal", "localization", "Noetherian ring", "Artinian ring", "flat module", "Krull dimension", "regular local ring", "completion"],
+    "canonical_texts": ["Atiyah & Macdonald, Introduction to Commutative Algebra", "Eisenbud, Commutative Algebra with a View Toward Algebraic Geometry", "Matsumura, Commutative Ring Theory"]
+  },
+  {
+    "id": "algebraic_geometry",
+    "name": "Algebraic Geometry",
+    "aliases": ["algebraic geometry", "scheme", "variety", "sheaf", "coherent sheaf", "Hilbert scheme", "moduli"],
+    "level": "advanced",
+    "description": "Varieties and schemes, sheaves and cohomology, vector bundles, coherent sheaves, intersection theory, moduli spaces (Hilbert schemes, flag varieties); the geometric home of representation theory's geometric realizations.",
+    "requires": ["commutative_algebra", "homological_algebra", "topology"],
+    "representative_concepts": ["affine variety", "projective variety", "scheme", "sheaf", "coherent sheaf", "quasi-coherent sheaf", "line bundle", "cohomology of sheaves", "Hilbert scheme", "flag variety", "equivariant cohomology"],
+    "canonical_texts": ["Hartshorne, Algebraic Geometry", "Vakil, The Rising Sea (FOAG)", "Görtz & Wedhorn, Algebraic Geometry I"]
+  },
+  {
+    "id": "lie_theory",
+    "name": "Lie Groups & Lie Algebras",
+    "aliases": ["lie theory", "lie group", "lie algebra", "root system", "Weyl group", "Coxeter group"],
+    "level": "intermediate",
+    "description": "Lie groups and their Lie algebras, exponential map, representations, root systems, Weyl groups, Coxeter groups and Hecke algebras; the algebraic backbone of the Soergel/Hecke world.",
+    "requires": ["differential_geometry", "linear_algebra", "abstract_algebra"],
+    "representative_concepts": ["Lie group", "Lie algebra", "exponential map", "adjoint representation", "root system", "Weyl group", "Coxeter group", "Bruhat order", "flag variety"],
+    "canonical_texts": ["Humphreys, Introduction to Lie Algebras and Representation Theory", "Fulton & Harris, Representation Theory", "Björner & Brenti, Combinatorics of Coxeter Groups"]
+  },
+  {
+    "id": "representation_theory",
+    "name": "Representation Theory",
+    "aliases": ["representation theory", "irreducible representation", "character", "Grothendieck group", "categorification"],
+    "level": "advanced",
+    "description": "Actions of groups/algebras on vector spaces: irreducible decompositions, characters, induction/restriction, Hecke algebras, quiver algebras, categorification and higher representation theory.",
+    "requires": ["lie_theory", "homological_algebra", "category_theory"],
+    "representative_concepts": ["module category", "irreducible representation", "character", "induced representation", "Schur-Weyl duality", "Hecke algebra", "Soergel bimodule", "categorification", "Grothendieck group"],
+    "canonical_texts": ["Serre, Linear Representations of Finite Groups", "Fulton & Harris, Representation Theory", "Etingof et al., Introduction to Representation Theory"]
+  }
+]

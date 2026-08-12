@@ -1,0 +1,193 @@
+[
+  {
+    "concept": "K-theory Soergel bimodule",
+    "aliases": ["K-theoretic Soergel bimodules", "K-Soergel bimodule"],
+    "disciplines": ["representation_theory", "algebraic_geometry", "k_theory"],
+    "why": "The counting engine of the project: replacing the cohomological grading of Soergel bimodules by K-theory makes Hecke-algebraic structures refine into richer invariants that can count new LLT/Kostka/Catalan families.",
+    "chain": [
+      { "term": "K-theory Soergel bimodule", "discipline": "representation_theory", "level": 1, "note": "Soergel bimodule whose morphism spaces are taken in (equivariant) algebraic K-theory; categorifies K-theoretic Kazhdan-Lusztig polynomials (Eberhardt 2022)." },
+      { "term": "Soergel bimodule", "discipline": "representation_theory", "level": 2, "note": "Bimodules over a polynomial ring built from Bott-Samelson resolutions; their category categorifies the Hecke algebra and computes Kazhdan-Lusztig bases." },
+      { "term": "Grothendieck group", "discipline": "representation_theory", "level": 3, "note": "Free abelian group on isomorphism classes of objects modulo split exact sequences; how categories produce algebras." },
+      { "term": "Derived category of bimodules", "discipline": "homological_algebra", "level": 3, "note": "Chain complexes of bimodules up to quasi-isomorphism; where resolutions and derived tensor products live." },
+      { "term": "K-theory of schemes / G-theory", "discipline": "algebraic_geometry", "level": 3, "note": "Grothendieck group of vector bundles (K0) or coherent sheaves (G0); the algebraic-topological invariant measuring sheaves." },
+      { "term": "Sheaf and coherent sheaf", "discipline": "algebraic_geometry", "level": 4, "note": "A sheaf is a local-to-global data structure; coherent sheaves are the algebraic-geometry analogue of finitely generated modules." },
+      { "term": "Module over a ring", "discipline": "abstract_algebra", "level": 4, "note": "Vector space with scalars in a ring instead of a field; bimodules are modules with actions on both sides." },
+      { "term": "Vector space and linear map", "discipline": "linear_algebra", "level": 5, "note": "The basic object on which all representation-theoretic and sheaf-theoretic constructions are built." }
+    ],
+    "example_chain": {
+      "problem": "Why does the Grothendieck group of Soergel bimodules carry a Hecke algebra action?",
+      "steps": [
+        { "step": "Define the additive category of Soergel bimodules", "concept": "Soergel bimodule", "discipline": "representation_theory", "note": "Objects are Bott-Samelson bimodules; morphisms are bimodule maps." },
+        { "step": "Pass to the Grothendieck group", "concept": "Grothendieck group", "discipline": "representation_theory", "note": "Split short exact sequences force relations; the group becomes free over the simple reflections' combinatorics." },
+        { "step": "Bott-Samelson induction reproduces Hecke multiplication", "concept": "Hecke algebra", "discipline": "representation_theory", "note": "Induction/restriction functors on the category induce the Hecke generators on K0." },
+        { "step": "The result is a free module basis indexed by the Coxeter group", "concept": "Coxeter group / Bruhat order", "discipline": "lie_theory", "note": "Kazhdan-Lusztig basis elements come from indecomposable summands." }
+      ]
+    }
+  },
+  {
+    "concept": "Soergel bimodule",
+    "aliases": ["Soergel bimodules", "Soergel calculus", "Bott-Samelson bimodule"],
+    "disciplines": ["representation_theory", "homological_algebra"],
+    "why": "Soergel bimodules give a diagrammatic, algebraic categorification of Hecke algebras and Kazhdan-Lusztig theory; the blob/Temperley-Lieb worlds are quotients of this calculus.",
+    "chain": [
+      { "term": "Soergel bimodule", "discipline": "representation_theory", "level": 2, "note": "Direct summands of Bott-Samelson bimodules over the coinvariant/polynomial ring; categorify the Hecke algebra with light-leaves bases." },
+      { "term": "Hecke algebra", "discipline": "representation_theory", "level": 3, "note": "Deformation of the group algebra of a Coxeter group with quadratic relations (T_s)^2 = (q-1)T_s + q." },
+      { "term": "Bimodule and tensor product", "discipline": "abstract_algebra", "level": 4, "note": "Bimodules compose by tensor product over the middle ring; this mirrors multiplication in the Hecke algebra." },
+      { "term": "Coinvariant algebra / polynomial ring", "discipline": "commutative_algebra", "level": 4, "note": "R = k[x_1,...,x_n] and its invariants under the symmetric group; Soergel bimodules are R-R-bimodules." },
+      { "term": "Indecomposable module and Krull-Schmidt", "discipline": "abstract_algebra", "level": 4, "note": "Unique decomposition into indecomposables; the indecomposable Soergel bimodules index the Kazhdan-Lusztig basis." },
+      { "term": "Exact sequence and category", "discipline": "homological_algebra", "level": 4, "note": "The categorical environment: additive category, kernels/cokernels, exactness used in the Grothendieck group." },
+      { "term": "Vector space over a field", "discipline": "linear_algebra", "level": 5, "note": "The underlying linear algebra that everything is built from." }
+    ]
+  },
+  {
+    "concept": "Symplectic blob algebra",
+    "aliases": ["SB_n", "blob algebra of type C", "two-boundary blob algebra"],
+    "disciplines": ["low_dimensional_topology", "representation_theory"],
+    "why": "The target object of the project: a quotient of the type C affine Hecke algebra via two-boundary Temperley-Lieb algebras, whose categorification should yield new combinatorial invariants.",
+    "chain": [
+      { "term": "Symplectic blob algebra SB_n", "discipline": "representation_theory", "level": 1, "note": "Diagram algebra on n strands with two boundaries and a blob; cellular quotient of 2BTL_n with basis indexed by fully commutative elements of type C." },
+      { "term": "Two-boundary Temperley-Lieb algebra 2BTL_n", "discipline": "low_dimensional_topology", "level": 2, "note": "Temperley-Lieb diagrams on an annulus with two boundary circles; quotient of the type C affine Hecke algebra (de Gier-Nichols, Daugherty-Ram)." },
+      { "term": "Temperley-Lieb algebra TL_n", "discipline": "low_dimensional_topology", "level": 3, "note": "Noncrossing diagrams on a strip modulo planar isotopy and circle removal; quotient of the type A Hecke algebra; basis counted by Catalan numbers." },
+      { "term": "Affine Hecke algebra", "discipline": "representation_theory", "level": 3, "note": "Hecke algebra of an affine Coxeter group; its center/geometry encodes Langlands-type data and K-theory of flag varieties." },
+      { "term": "Coxeter group of type C", "discipline": "lie_theory", "level": 4, "note": "Hyperoctahedral Weyl group W(C_n) with generators s_1..s_n and braid relations; fully commutative elements parameterize the SB_n basis." },
+      { "term": "Braid group and quotient relations", "discipline": "low_dimensional_topology", "level": 4, "note": "Planar diagram monoid relations (identity, braid, idempotent) defining the diagram algebras." },
+      { "term": "Cellular algebra", "discipline": "representation_theory", "level": 4, "note": "Algebra with a basis and a cell filtration controlling its representation theory (Graham-Lehrer)." },
+      { "term": "Ring and quotient", "discipline": "abstract_algebra", "level": 5, "note": "Algebras as rings with multiplication; quotients impose relations." }
+    ]
+  },
+  {
+    "concept": "Derived trace",
+    "aliases": ["Hochschild homology", "derived trace of a category", "trace decategorification"],
+    "disciplines": ["homological_algebra", "algebraic_topology"],
+    "why": "The categorical mechanism that converts categories into link/skein invariants and elliptic Hall algebra structures (Gorsky-Hogancamp-Wedrich, Gorsky-Negut).",
+    "chain": [
+      { "term": "Derived trace / Hochschild homology of a category", "discipline": "homological_algebra", "level": 2, "note": "Ends of the identity bimodule of a dg category; the universal target for traces of functors; recovers Hochschild homology of algebras." },
+      { "term": "Trace of an endofunctor / cyclic homology", "discipline": "homological_algebra", "level": 3, "note": "Connes' cyclic invariants; trace maps from K-theory and stable invariants." },
+      { "term": "Chain complex and homology", "discipline": "homological_algebra", "level": 4, "note": "d^2=0 complexes and their homology groups; the raw material of all derived invariants." },
+      { "term": "Bimodule and tensor product", "discipline": "abstract_algebra", "level": 4, "note": "Hochschild complex C_n = M ⊗ A^{⊗n} uses tensor powers of bimodules." },
+      { "term": "Category, functor, natural transformation", "discipline": "category_theory", "level": 4, "note": "Traces of categories are end-coend constructions in the 2-category of categories." },
+      { "term": "Vector space and linear algebra", "discipline": "linear_algebra", "level": 5, "note": "Classical trace tr(A) is the 0-dimensional shadow of Hochschild homology." }
+    ]
+  },
+  {
+    "concept": "LLT polynomial",
+    "aliases": ["Lascoux-Leclerc-Thibon polynomial", "LLT"],
+    "disciplines": ["representation_theory", "algebraic_geometry"],
+    "why": "A q-analogue family of symmetric functions whose K-theoretic refinements are expected to produce the project's first new invariant family.",
+    "chain": [
+      { "term": "LLT polynomial G_λ(q; X)", "discipline": "representation_theory", "level": 2, "note": "Generating function over ribbon tableaux with a charge statistic; conjecturally Schur-positive; related to affine Hecke algebras and Macdonald polynomials." },
+      { "term": "Macdonald polynomial P_λ(q,t)", "discipline": "representation_theory", "level": 3, "note": "Basis of symmetric functions diagonalizing the q,t-operator algebra; contains Hall-Littlewood (t=0) and Schur (q=t) specializations." },
+      { "term": "Symmetric function", "discipline": "abstract_algebra", "level": 4, "note": "Polynomial invariants under permutation of variables; bases indexed by partitions (monomial, elementary, complete, Schur)." },
+      { "term": "Partition and Young diagram", "discipline": "combinatorics", "level": 5, "note": "Nonincreasing sequences of positive integers; the combinatorial indexing set of symmetric function theory." },
+      { "term": "Generating function and formal power series", "discipline": "calculus", "level": 5, "note": "Encoding combinatorial statistics as coefficients of polynomials." }
+    ]
+  },
+  {
+    "concept": "Kostka polynomial",
+    "aliases": ["q-Kostka polynomial", "Kostka-Foulkes polynomial", "Kostka function"],
+    "disciplines": ["representation_theory", "algebraic_geometry"],
+    "why": "The project expects new Kostka polynomials from K-theoretic lifts of character sheaves on exotic symmetric spaces; classical Kostka numbers count weight multiplicities.",
+    "chain": [
+      { "term": "Kostka polynomial K_λμ(q)", "discipline": "representation_theory", "level": 2, "note": "Transition matrix from Hall-Littlewood to Schur functions; q-encodes charge statistics; equals weight multiplicities with q-grading." },
+      { "term": "Hall-Littlewood polynomial", "discipline": "representation_theory", "level": 3, "note": "q-deformation of monomial symmetric functions; related to GL_n over finite fields and Macdonald polynomials at t=0." },
+      { "term": "Schur function and Schur-Weyl duality", "discipline": "representation_theory", "level": 3, "note": "Irreducible characters of GL_n; the Schur-Weyl bridge between symmetric group and general linear group representations." },
+      { "term": "Weight multiplicity and character", "discipline": "lie_theory", "level": 4, "note": "Kostka numbers K_λμ count the multiplicity of weight μ in the irreducible GL_n representation of highest weight λ." },
+      { "term": "Root system and highest weight", "discipline": "lie_theory", "level": 4, "note": "The combinatorial data of semisimple Lie theory organizing representations." },
+      { "term": "Linear representation and character", "discipline": "linear_algebra", "level": 5, "note": "Matrix representations and their traces; the linear-algebraic core of all character theory." }
+    ]
+  },
+  {
+    "concept": "q,t-Catalan number",
+    "aliases": ["q,t-Catalan", "symmetric Catalan"],
+    "disciplines": ["algebraic_geometry", "combinatorics"],
+    "why": "The expected third invariant family: mixed Hodge polynomials of symplectic positroid geometry, generalizing diagonal-harmonics Catalan numbers.",
+    "chain": [
+      { "term": "q,t-Catalan number Cat_n(q,t)", "discipline": "algebraic_geometry", "level": 2, "note": "Two-variable refinement of Catalan numbers from the Hilbert series of diagonal harmonics; conjecturally equal to the mixed Hodge polynomial of the (n,n)-Hilbert scheme / positroid strata." },
+      { "term": "Hilbert scheme of points", "discipline": "algebraic_geometry", "level": 3, "note": "Moduli of length-n subschemes of the plane; its cohomology is the diagonal harmonics / q,t-Catalan home (Haiman)." },
+      { "term": "Mixed Hodge structure / polynomial", "discipline": "algebraic_geometry", "level": 3, "note": "Weight and Hodge filtrations on cohomology of complex algebraic varieties; encoded in a two-variable generating polynomial." },
+      { "term": "Singular cohomology", "discipline": "algebraic_topology", "level": 4, "note": "Topological invariants of complex algebraic varieties; the input to Hodge theory." },
+      { "term": "Catalan number", "discipline": "combinatorics", "level": 5, "note": "1/(n+1) binom(2n,n): counts noncrossing matchings, Dyck paths, planar trees; the Temperley-Lieb dimension." }
+    ]
+  },
+  {
+    "concept": "Exotic nilpotent cone",
+    "aliases": ["exotic nilpotent cone", "exotic Springer correspondence", "exotic symmetric space"],
+    "disciplines": ["algebraic_geometry", "representation_theory"],
+    "why": "The geometric foundation of the project: orbits of the exotic nilpotent cone for Sp(2n) classify type-C representations and their K-theory via character sheaves (Kato).",
+    "chain": [
+      { "term": "Exotic nilpotent cone N_ex", "discipline": "algebraic_geometry", "level": 2, "note": "Subvariety of Lie ⊕ V parametrizing (x,v) with x nilpotent and [x,v]=0; its orbits are classified by bipartitions, matching W(C_n) representations." },
+      { "term": "Springer correspondence", "discipline": "representation_theory", "level": 3, "note": "Irreducible representations of the Weyl group realized on cohomology of Springer fibers; geometric classification of Weyl group reps." },
+      { "term": "Nilpotent cone of a Lie algebra", "discipline": "lie_theory", "level": 4, "note": "The cone of nilpotent elements in the Lie algebra; its orbit structure is a geometric shadow of representation theory." },
+      { "term": "Flag variety and cotangent bundle", "discipline": "algebraic_geometry", "level": 4, "note": "G/B parametrizing Borel subalgebras; Springer fibers sit inside its cotangent bundle." },
+      { "term": "Symplectic group Sp(2n)", "discipline": "lie_theory", "level": 4, "note": "The type-C reductive group preserving a symplectic form; Weyl group W(C_n)." },
+      { "term": "Algebraic group and group action", "discipline": "algebraic_geometry", "level": 5, "note": "Varieties with group actions; orbit decompositions." }
+    ]
+  },
+  {
+    "concept": "Character sheaf",
+    "aliases": ["character sheaves", "Lusztig character sheaf"],
+    "disciplines": ["algebraic_geometry", "representation_theory"],
+    "why": "The geometric replacement for characters of finite groups of Lie type; K-theoretic lifts of character sheaves are expected to produce the project's new Kostka family (Shoji, Kato).",
+    "chain": [
+      { "term": "Character sheaf", "discipline": "algebraic_geometry", "level": 2, "note": "Simple perverse sheaves on a reductive group equivariant under conjugation, satisfying a generalized vanishing condition; their stalks compute characters (Lusztig)." },
+      { "term": "Perverse sheaf", "discipline": "algebraic_geometry", "level": 3, "note": "Object of the derived category of constructible sheaves satisfying support and co-support conditions; the geometric home of intersection cohomology." },
+      { "term": "Intersection cohomology complex", "discipline": "algebraic_topology", "level": 4, "note": "Goresky-MacPherson sheaf extension realizing intersection cohomology; the perverse sheaf attached to a stratified space." },
+      { "term": "Constructible sheaf", "discipline": "algebraic_geometry", "level": 4, "note": "Sheaf of vector spaces locally constant along a stratification." },
+      { "term": "Derived category of sheaves", "discipline": "homological_algebra", "level": 4, "note": "Complexes of sheaves up to quasi-isomorphism; Grothendieck's six-functor formalism lives here." },
+      { "term": "Sheaf and local system", "discipline": "algebraic_geometry", "level": 5, "note": "Locally constant sheaves as representations of the fundamental group; the topological seed of all sheaf theory." }
+    ]
+  },
+  {
+    "concept": "Elliptic Hall algebra",
+    "aliases": ["elliptic Hall algebra", "Schiffmann algebra", "shuffle algebra"],
+    "disciplines": ["representation_theory", "algebraic_geometry"],
+    "why": "The combinatorial frame: the trace of the affine Hecke category produces an elliptic Hall algebra acting on symmetric functions (Gorsky-Negut, Blasiak et al.); the symplectic analogue should be new.",
+    "chain": [
+      { "term": "Elliptic Hall algebra", "discipline": "representation_theory", "level": 2, "note": "Hall algebra of coherent sheaves on an elliptic curve; acts on symmetric functions and interpolates between Macdonald and affine Hecke structures." },
+      { "term": "Hall algebra", "discipline": "representation_theory", "level": 3, "note": "Algebra on isomorphism classes of objects of an abelian category with multiplication from extensions; the ring-theoretic skeleton of K-theoretic counting." },
+      { "term": "Shuffle algebra", "discipline": "representation_theory", "level": 3, "note": "Algebra of rational functions with shuffle product; a presentation of (double) Hall algebras." },
+      { "term": "Coherent sheaves on a curve", "discipline": "algebraic_geometry", "level": 4, "note": "The abelian category whose Hall algebra is taken; rank/degree data parameterize its objects." },
+      { "term": "Extension and exact sequence", "discipline": "homological_algebra", "level": 4, "note": "Hall multiplication counts extensions: 0 → B → E → A → 0." },
+      { "term": "Associative algebra", "discipline": "abstract_algebra", "level": 5, "note": "Ring with a multiplication; the algebraic container of Hall-type constructions." }
+    ]
+  },
+  {
+    "concept": "Macdonald polynomial",
+    "aliases": ["Macdonald polynomials", "q,t-symmetric functions"],
+    "disciplines": ["representation_theory", "algebraic_geometry"],
+    "why": "The central family of symmetric functions interpolating Schur, Hall-Littlewood and Jack polynomials; LLT/Kostka refinements all specialize from it.",
+    "chain": [
+      { "term": "Macdonald polynomial P_λ(q,t)", "discipline": "representation_theory", "level": 3, "note": "Unique basis of symmetric functions with triangularity and normalization properties, diagonalizing a q,t-deformed operator." },
+      { "term": "Symmetric function bases", "discipline": "abstract_algebra", "level": 4, "note": "Schur, Hall-Littlewood, monomial, elementary, complete bases; transition matrices are the Kostka-type objects." },
+      { "term": "Partition", "discipline": "combinatorics", "level": 5, "note": "The indexing set: Young diagrams and their statistics (arm/leg, hook lengths)." },
+      { "term": "Rational function and generating function", "discipline": "calculus", "level": 5, "note": "q,t-rational dependence; specializations q=t=... recover classical families." }
+    ]
+  },
+  {
+    "concept": "Temperley-Lieb algebra",
+    "aliases": ["Temperley-Lieb", "TL_n"],
+    "disciplines": ["low_dimensional_topology", "representation_theory"],
+    "why": "The base diagram algebra: blob and two-boundary algebras are its boundary-conditioned generalizations; its dimension is the Catalan number.",
+    "chain": [
+      { "term": "Temperley-Lieb algebra TL_n(δ)", "discipline": "representation_theory", "level": 3, "note": "K-algebra generated by e_1..e_{n-1} with relations e_i^2=δe_i, e_i e_{i±1} e_i = e_i, e_i e_j = e_j e_i for |i-j|>1; planar diagram basis of dimension Cat_n." },
+      { "term": "Planar diagram / noncrossing matching", "discipline": "combinatorics", "level": 4, "note": "Noncrossing pairings of 2n points; counted by Catalan numbers; the graphical calculus of TL." },
+      { "term": "Jones polynomial and link invariant", "discipline": "low_dimensional_topology", "level": 3, "note": "Trace of braid closures through TL; Kauffman bracket; the topological payoff of TL." },
+      { "term": "Hecke algebra quotient", "discipline": "representation_theory", "level": 4, "note": "TL_n is a quotient of the type A Hecke algebra by quadratic relations." },
+      { "term": "Associative algebra", "discipline": "abstract_algebra", "level": 5, "note": "Generators and relations definition of an algebra." }
+    ]
+  },
+  {
+    "concept": "Coxeter group and Bruhat order",
+    "aliases": ["Coxeter group", "Bruhat order", "Kazhdan-Lusztig polynomial", "fully commutative element"],
+    "disciplines": ["lie_theory", "representation_theory"],
+    "why": "The combinatorial spine: Hecke algebras, Soergel bimodules, KL theory, and the FC-element bases of blob-type algebras are all indexed by Coxeter combinatorics.",
+    "chain": [
+      { "term": "Kazhdan-Lusztig polynomial", "discipline": "representation_theory", "level": 2, "note": "Polynomials P_{y,w}(q) attached to Bruhat intervals controlling Hecke basis change and Soergel bimodule decompositions." },
+      { "term": "Fully commutative element", "discipline": "lie_theory", "level": 3, "note": "Coxeter element whose reduced expressions are related by commutations only; indexes Temperley-Lieb/blob bases (type A/C)." },
+      { "term": "Bruhat order", "discipline": "lie_theory", "level": 4, "note": "Partial order on a Coxeter group by subwords of reduced expressions; the combinatorial order underlying KL theory." },
+      { "term": "Coxeter group", "discipline": "lie_theory", "level": 4, "note": "Group with generators s_i and relations (s_i s_j)^{m_ij}=1; Weyl groups and affine Weyl groups are the main examples." },
+      { "term": "Reduced expression and length function", "discipline": "lie_theory", "level": 5, "note": "Word length in generators; the basic statistic of Coxeter combinatorics." },
+      { "term": "Group and generators/relations", "discipline": "abstract_algebra", "level": 5, "note": "The definitional machinery of group theory." }
+    ]
+  }
+]
