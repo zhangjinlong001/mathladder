@@ -68,3 +68,14 @@ One-shot continuation:
 - **Tavily web search** (recommended for literature checks): `python -m moonshine mcp --set-tavily-key`, then `--enable-tavily`; needs an API key from app.tavily.com.
 - **Verification provider**: `provider --target verification --dedicated` with a stronger model for `verify_overall` calls (currently inherits `main`).
 - **Formal verification**: install Lean 4 + mathlib and use LeanCopilot/Mozi to machine-check key lemmas.
+
+## 6. Local patches (2026-08-13, commit `ee865b4` in Tools/Moonshine)
+
+Two fixes applied to the local clone (not upstream):
+
+1. **Dangling `tool_calls` → HTTP 400.** When the research loop exits on a break path (tool-round limit, tool-validation exhaustion, provider failure), `state.provider_messages` can end with an assistant message containing `tool_calls` but no following `tool` messages; OpenAI-compatible chat endpoints reject that with
+   `"An assistant message with 'tool_calls' must be followed by tool messages responding to each 'tool_call_id'."`
+   Fix: `AIAgent._sanitize_provider_messages()` in `run_agent.py` repairs the transcript invariant before every provider send (live rounds and the finalization pass, after context compaction). It recognizes both the OpenAI `tool_calls[i]["id"]` format and the internal `call_id` format, inserts explicit `not_executed` placeholder tool messages for missing results, and drops orphan tool messages.
+2. **GBK console crash.** `render_agent_events` prints Unicode tool events; on Windows GBK consoles this raised `UnicodeEncodeError` and aborted otherwise-finished runs. Fix: `moonshine_cli/main.py` reconfigures stdout/stderr to UTF-8 (`errors="replace"`) at import time, so no `PYTHONIOENCODING` workaround is needed.
+
+Verified by: sanitizer unit tests (valid rounds preserved, dangling rounds repaired, orphans dropped) and an end-to-end research-mode run with `max_tool_rounds=1` that completed finalization with a clean model answer and no HTTP 400.
