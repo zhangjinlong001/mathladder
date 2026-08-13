@@ -1,14 +1,16 @@
 ---
 name: jury-review
-description: Run a multi-agent review jury over any pure-mathematics research claim or computation: parallel independent reviewers (logic, adversarial counterexamples, independent recomputation, foundations-ladder, citation) vote PASS/REJECT, the orchestrator rejects and bounces the claim back with a concrete issue list, the author revises, and the loop repeats up to a round cap before a SHA-256-bound verdict is frozen. Use when a lemma, theorem, computation, or report needs robustness review before it is accepted into the permanent project record.
+description: Run a multi-agent review jury over any pure-mathematics research claim or computation: parallel independent reviewers (logic, adversarial counterexamples, independent recomputation, foundations-ladder, citation) vote PASS/REJECT with role-scoped scores, the orchestrator rejects and bounces the claim back with anchored issue lists, the author revises under a pre-commitment contract, and the loop repeats up to a round cap before a SHA-256-bound verdict is frozen. Use when a lemma, theorem, computation, or report needs robustness review before it is accepted into the permanent project record.
 ---
 
 # Jury Review (multi-agent review loop)
 
 Turn any research claim into a **reviewed, revision-bounded, frozen artifact**.
 The design borrows from open-multi-agent's `runConsensus` (proposer -> judge
-roster -> quorum) and VeryMath/co-mathematician (reviewer roles, report-bound
-reviews, SHA-256 completion manifests).
+roster -> quorum), VeryMath/co-mathematician (reviewer roles, report-bound
+reviews, SHA-256 completion manifests), and ARS reviewer hardening
+(claim-strength ladder, role-scoped scoring, evidence anchors, coverage
+receipts, arithmetic receipts, empty-dissent rule).
 
 ## When to use
 
@@ -41,8 +43,12 @@ The **jury orchestrator** (main thread or a dedicated agent) runs the loop.
 
 Write `Reviews/<claim-id>/claim.md`:
 
-- claim (one statement, tagged with its epistemic status:
-  `known-fact` / `verified-computation` / `working-hypothesis` / `conjecture`);
+- claim (one statement, tagged with its epistemic status and its position on
+  the **claim-strength ladder**):
+  `observation` < `verified-computation (small n)` <
+  `theorem (proven in stated scope)` < `known-result (cited)`;
+  the tag is part of the review surface and must not be stronger than the
+  evidence supports;
 - precise hypotheses and conventions (including any normalization choices);
 - evidence artifacts (script paths, report paths, paper examples) with their
   SHA-256 digests;
@@ -59,22 +65,48 @@ Write `Reviews/<claim-id>/claim.md`:
      "reviewer": "logic-verifier",
      "verdict": "PASS" | "REJECT",
      "severity": "blocker" | "major" | "minor",
+     "score": 0 | 1 | 2,
+     "abstain": false,
+     "coverage": ["claim.md", "evidence/script.py", "report §2, §5"],
+     "coverage-gaps": ["zeta inverse not re-derived"],
      "issues": [{"type": "logic|computation|citation|foundations|convention",
-                 "claim-ref": "…", "description": "…", "suggested-fix": "…"}],
+                 "claim-ref": "…",
+                 "anchor": "file:line | formula id | sha256:<digest> | independent-run output",
+                 "description": "…", "suggested-fix": "…"}],
      "checked-artifacts": ["sha256:…"]
    }
    ```
 
+   Hardening rules (adapted from ARS reviewer hardening + open-multi-agent):
+   - **Role-scoped scoring with abstention**: score 2 = pass, 1 = minor
+     concerns, 0 = reject.  A reviewer whose role does not cover the claim may
+     `abstain: true` (excluded from the quorum denominator); at least 3
+     non-abstaining reviewers are required for a verdict.
+   - **Typed evidence anchors**: every issue must name an anchor (file + line,
+     formula id, script output, or artifact hash).  Unanchored objections are
+     recorded but do not count toward REJECT.
+   - **Coverage receipts**: each reviewer lists what they actually checked and
+     what they did not.  A `coverage-gap` touching the core claim counts as a
+     `major` issue until closed.
+   - **Empty-dissent rule**: REJECT or blocker requires at least one anchored
+     issue; a bare "not convinced" vote is treated as abstention.
+   - **Arithmetic receipts**: any numeric assertion (counts, polynomial
+     identities, coefficients) must come with a deterministic, re-runnable
+     receipt (independent script output or exact symbolic check), not prose.
+
 2. Orchestrator rules:
-   - any `blocker` issue  -> REJECT;
+   - any `blocker` issue -> REJECT;
    - PASS count < ceil(2/3 × reviewers) -> REJECT;
    - otherwise PASS.
 
 3. On REJECT: write `round-N/verdict-N.md` (verdict + consolidated issue
    list), bounce the claim back to the author with the issue list.  The
-   author must answer **each** issue in `round-N/revision-N.md`
-   (fixed / rejected-with-reason / moved-to-caveats), updating `claim.md`
-   and evidence.  Then start round N+1.
+   author must answer **each** issue in `round-N/revision-N.md` with a
+   **pre-commitment contract** (`fixed` + anchor of the fix /
+   `rejected-with-reason` / `moved-to-caveats`), updating `claim.md` and
+   evidence.  Round N+1 reviewers re-check exactly those commitments first,
+   then the full claim again (three-gate re-review: commitments -> claim ->
+   downstream use).
 
 4. Round cap: `MAX_ROUNDS = 3` (configurable).  If the cap is reached without
    PASS, the claim is recorded as `BLOCKED` and may not enter the permanent
@@ -84,8 +116,8 @@ Write `Reviews/<claim-id>/claim.md`:
 
 On PASS, write:
 
-- `final-verdict.md`: final reviewers, round count, verdict, SHA-256 of
-  `claim.md`, list of frozen artifacts;
+- `final-verdict.md`: final reviewers, scores, round count, verdict, SHA-256
+  of `claim.md`, list of frozen artifacts;
 - freeze a snapshot: copy claim + evidence digests into
   `Reviews/<claim-id>/frozen/`.
 
@@ -102,6 +134,9 @@ Only a frozen verdict may be cited by later project work.
   review record maps to `co-math submit-review` fields
   (`approved`, `severity`, `issue_type`, `comment`, `suggested_fix`,
   `resolves`, `--checked-artifact`).
+- **ARS-Codex** (local skill `academic-research-suite`): use its
+  `academic-paper-reviewer` workflow for journal-style review of finished
+  papers, upstream of the jury's math-verification role.
 - **This project's anchors**: every verified computation (e.g. the type-C Dyck
   path model) gets a `Reviews/<claim-id>/` folder; subsequent rank-2 work must
   cite the frozen verdict, not the raw script.
